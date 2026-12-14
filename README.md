@@ -130,3 +130,7 @@ python scripts/render.py project/plan.json
 | zoom / fade | 起止缩放倍率均至少为 1，fade 控制是否叠入 |
 
 公开发布前，请核对生成画面中的地标、译名及所用图片和音乐的分享权限。
+
+## 开源许可证
+
+本项目采用 [MIT License](LICENSE)。
