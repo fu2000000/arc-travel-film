@@ -1,0 +1,4 @@
+interface:
+  display_name: "弧顶双语 · 人文旅行短片"
+  short_description: "从图片或城市主题制作弧形构图、中英双语标题的十三镜头旅行宣传片"
+  default_prompt: "用 $arc-travel-film 根据提供的图片或主题制作人文旅行宣传片。"
