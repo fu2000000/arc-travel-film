@@ -1,0 +1,17 @@
+{
+  "shots": [
+    {"file":"01.png","cn":"上海","en":"Shanghai","mode":"wide","dark":true},
+    {"file":"02.png","cn":"石库门门环","en":"Door Knocker","mode":"detail"},
+    {"file":"03.png","cn":"外滩","en":"The Bund","mode":"natural"},
+    {"file":"04.png","cn":"豫园","en":"Yu Garden","mode":"natural"},
+    {"file":"05.png","cn":"武康大楼","en":"Wukang Mansion","mode":"natural"},
+    {"file":"06.png","cn":"苏州河","en":"Suzhou Creek","mode":"stone","anchor":[0.5,0.35]},
+    {"file":"07.png","cn":"沪剧","en":"Huju Opera","mode":"natural"},
+    {"file":"08.png","cn":"后台","en":"Backstage","mode":"detail"},
+    {"file":"09.png","cn":"登台","en":"On Stage","mode":"detail"},
+    {"file":"10.png","cn":"里弄","en":"Shanghai Lanes","mode":"brick","anchor":[0.5,0.9]},
+    {"file":"11.png","cn":"小笼包","en":"Soup Dumplings","mode":"natural"},
+    {"file":"12.png","cn":"生煎","en":"Pan-Fried Buns","mode":"natural"},
+    {"file":"13.png","cn":"陆家嘴","en":"Lujiazui","mode":"wide","fade":false}
+  ]
+}
