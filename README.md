@@ -1,12 +1,40 @@
 # Arc Travel Film · 弧顶双语人文旅行短片
 
-给 Codex 一个城市名或一组旅行照片，制作一支带中英双语标题和配乐的城市短片。默认 **13 个镜头 · 30 秒 · 16:9 · 1080p**。
+给 Codex 或 Claude Code 一个城市名或一组旅行照片，制作一支带中英双语标题和配乐的城市短片。默认 **13 个镜头 · 30 秒 · 16:9 · 1080p**。
 
 ![北京示例，天坛、颐和园、京剧珠冠与烤鸭盘沿的弧顶构图](references/style.jpg)
 
 桥洞框住水岸，戏冠上的珍珠接住桥拱的弧线，下一镜再切到青花瓷盘沿。每个主镜头停留时，弧线始终可见，中英文标题居中悬在弧顶上方。少数全屏特写让观众看清人物和街巷细节。
 
-## 在 Codex 中使用
+## 快速安装
+
+把下面这段话复制到本机的 **Codex** 或 **Claude Code** 对话框。助手需要能访问 GitHub 和写入本地技能目录。若出现授权提示，请核对操作后再允许。
+
+```text
+帮我安装这个 Skill：https://github.com/fu2000000/arc-travel-film
+请先检查仓库内容，再将整个仓库安装到当前工具的个人技能目录，文件夹名为 arc-travel-film。
+如果已有同名技能，请保留原文件并告诉我。请检查 Python 依赖、FFmpeg、ffprobe 和中英文字体，运行 python scripts/render.py references/shanghai.json --check并告诉我如何调用。
+```
+
+安装后，按所用工具选择下方示例。
+
+**Codex**
+
+```text
+$arc-travel-film 生成上海的人文旅游宣传片。
+```
+
+**Claude Code**
+
+```text
+/arc-travel-film 生成上海的人文旅游宣传片。
+```
+
+如果技能没有出现，重新打开会话再试。仅提供主题时，补图需要可用的生图工具。没有生图工具时，可以直接提供本地照片。
+
+## 更多用法
+
+下面以 Codex 为例。在 Claude Code 中，把开头的 `$arc-travel-film` 换成 `/arc-travel-film` 即可。
 
 安装后，在对话框输入技能名和主题即可。方括号中的内容可省略。
 
@@ -20,7 +48,7 @@ $arc-travel-film <城市或主题> [指定景点或顺序] [开场与结尾] [�
 $arc-travel-film 生成上海的人文旅游宣传片。
 ```
 
-Codex 会规划分镜、撰写双语标题，并在有可用生图工具时补齐画面。可查看[上海 13 镜头分镜示例](references/shanghai.json)。示例只包含计划，未附上海图片。
+助手会规划分镜、撰写双语标题，并在有可用生图工具时补齐画面。可查看[上海 13 镜头分镜示例](references/shanghai.json)。示例只包含计划，未附上海图片。
 
 ### 上传照片
 
@@ -37,11 +65,13 @@ $arc-travel-film 制作杭州秋日短片，以西湖晨雾开场，经过拱宸
 最后停在夕照中的雷峰塔。用我上传的音乐，保持 13 个镜头，时长改为 45 秒。
 ```
 
-## 安装
+## 手动安装与环境检查
 
-1. 下载仓库 ZIP 并解压，将含有 SKILL.md 的目录命名为 arc-travel-film，放入本机的 Codex 技能目录。默认路径为 ~/.codex/skills/arc-travel-film/，Windows 下为 %USERPROFILE%\.codex\skills\arc-travel-film\。确认目录中直接包含 [SKILL.md](SKILL.md)，没有多套一层文件夹。
-2. 准备 Python 3 和 FFmpeg。确保在终端能运行 ffmpeg 和 ffprobe。在技能根目录运行以下命令安装 Python 依赖。
-3. 打开新的 Codex 对话，输入 $arc-travel-film 选择技能。
+1. 下载仓库 ZIP 并解压，将直接包含 [SKILL.md](SKILL.md) 的文件夹改名为 `arc-travel-film`，保留所有子目录。按使用的工具选择一个个人技能目录。
+   - [Codex](https://developers.openai.com/codex/skills/) 个人目录为 `~/.agents/skills/arc-travel-film/`。如果 Codex 已将技能安装到 `~/.codex/skills/` 并能调用，无需重复安装。
+   - [Claude Code](https://code.claude.com/docs/en/skills) 个人目录为 `~/.claude/skills/arc-travel-film/`。
+   - `~` 表示用户主目录，Windows 下对应 `%USERPROFILE%`。
+2. 准备 Python 3 和 FFmpeg，确保终端能运行 ffmpeg 和 ffprobe。在技能根目录运行以下命令安装 Python 依赖并检查分镜。
 
 ```sh
 python -m pip install -r requirements.txt
