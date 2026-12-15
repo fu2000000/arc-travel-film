@@ -82,9 +82,36 @@ python scripts/render.py references/shanghai.json --check
 
 **字体** 默认读取 Windows 的 STSONG.TTF 和 timesbd.ttf。字体文件未随仓库分发。若缺少字体，先复制示例计划，在 JSON 顶层加入 cnfont 和 enfont 字段，填入本机可用的中文和英文字体路径，再对副本运行检查。
 
-**素材** 主题创作依赖 Codex 环境中的生图工具或已有可用图片。渲染脚本只处理本地文件，通过静态照片推拉、前景合成和剪辑形成视频。默认使用内置配乐，支持替换，不含旁白。
+**素材** 主题创作依赖 Codex 环境中的生图工具或已有可用图片。渲染脚本只处理本地文件，支持照片局部动画、视频混剪、前景合成和镜头推拉。默认使用内置配乐，支持替换，不含旁白。
 
-## 进阶用法 · 直接渲染本地图片
+## 动态镜头
+
+更新旧版时，请同时更新 SKILL.md、scripts/render.py 和 scripts/motion.py。旧分镜可以继续使用。
+
+```text
+$arc-travel-film 制作上海人文旅游宣传片，30 秒，16:9。外滩上空有飞鸟，
+给小笼包加上升腾的热气，陆家嘴夜景使用我上传的游船视频。保留弧顶双语标题。
+```
+
+Claude Code 用户请将开头换成 `/arc-travel-film`。照片可以添加水波、蒸汽、飞鸟、落雪和落叶。人物走动、游船航行等主体动作需要视频素材、单独分层制作或外部图生视频工具。渲染器不附带图生视频模型。
+
+下面是混剪示例。准备一张自带拱形构图的 river.jpg 和一段至少 5 秒的 cruise.mp4，放在 plan.json 旁边。
+
+```json
+{
+  "seconds": 6,
+  "shots": [
+    {"file":"river.jpg","cn":"苏州河","en":"Suzhou Creek","mode":"natural",
+     "effects":[{"type":"water","box":[0.12,0.86,0.92,1],"strength":1.4}]},
+    {"file":"cruise.mp4","cn":"陆家嘴","en":"Lujiazui","mode":"wide","in":2,"speed":1}
+  ]
+}
+```
+
+- 每镜可叠加多个 effects。type 可选 water、steam、birds、snow 和 leaves。box 按裁切后的左、上、右、下比例划定区域，请按实际画面调整。飞鸟、落雪和落叶可用 count 控制数量。
+- 支持 MP4、MOV、WebM、MKV、AVI、M4V，推荐恒定帧率。in 指素材起始秒数，speed 指播放倍速。视频镜头默认不额外推拉，保留画面并统一使用项目配乐，原声不会混入成片。
+
+## 进阶用法 · 渲染本地图片与视频
 
 将 [shanghai.json](references/shanghai.json) 复制到新项目目录，改名为 plan.json。按计划提供 01.png 到 13.png，或把 file 改为实际文件名。计划中的相对路径以 plan.json 所在目录为基准。下列命令从技能根目录运行，将 project 替换为你的项目路径。
 
