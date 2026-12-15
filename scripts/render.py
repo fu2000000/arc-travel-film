@@ -2,6 +2,7 @@ import cv2 as c, numpy as np, subprocess as sp, json, argparse
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from functools import lru_cache
+from motion import video, animate
 c.setNumThreads(5)
 W,H=1920,1080
 assets=Path(__file__).resolve().parents[1]/'assets'
@@ -87,8 +88,14 @@ def frame(i,k):
  r=rows[i];mode=r['mode']
  t=np.clip((k-cuts[i])/(cuts[i+1]-cuts[i]),0,1)
  u=.6*t+.4*smooth(t)
- im=source(i);h,w=im.shape[:2]
- start,end=r.get('zoom',[1.07,1.01] if i%2==0 else [1.01,1.07])
+ path=root/r['file']
+ isvideo=path.suffix.lower() in ('.mp4','.mov','.avi','.mkv','.webm','.m4v')
+ length=cuts[i+1]-cuts[i]
+ sec=min(length-1,max(0,k-cuts[i]))/30
+ im=video(path,sec,r,length/30) if isvideo else source(i)
+ if r.get('effects'):im=animate(im,sec,r['effects'])
+ h,w=im.shape[:2]
+ start,end=r.get('zoom',[1,1] if isvideo else [1.07,1.01] if i%2==0 else [1.01,1.07])
  z=max(1,start+(end-start)*u)
  ax,ay=r.get('anchor',[.5,.5])
  if not(0<=ax<=1 and 0<=ay<=1):raise ValueError(r)
